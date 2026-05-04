@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WC 2026 Store - World Cup Merchandise Bangladesh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --argentina-blue: #75AADB;
+            --argentina-gold: #F6B40E;
+            --brazil-green: #009739;
+            --premium-black: #000000;
+            --premium-gold: #FFD700;
+            --urgency-red: #DC143C;
+            --text-dark: #1a1a1a;
+            --bg-light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* Sticky CTA Bar */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--premium-black);
+            padding: 15px;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .sticky-btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--urgency-red), #ff4757);
+            color: white;
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--premium-black) 0%, #1a1a2e 50%, var(--argentina-blue) 100%);
+            color: white;
+            padding: 80px 20px 60px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+        
+        .hero h1 span {
+            color: var(--premium-gold);
+            display: block;
+            font-size: 56px;
+        }
+        
+        .countdown {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--premium-gold);
+            border-radius: 15px;
+            padding: 20px;
+            display: inline-block;
+            margin: 30px 0;
+        }
+        
+        .countdown-time {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+        }
+        
+        .cta-main {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--urgency-red), #ff4757);
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Urgency Bar */
+        .urgency {
+            background: var(--urgency-red);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        /* Combos */
+        .combos {
+            padding: 60px 20px;
+            background: var(--premium-black);
+            color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--premium-gold);
+        }
+        
+        .combo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .combo-card {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            border: 2px solid var(--premium-gold);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .combo-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--urgency-red);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+        
+        .combo-items { font-size: 50px; margin: 20px 0; }
+        
+        .combo-price {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--premium-gold);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .combo-original {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 18px;
+        }
+        
+        .combo-save {
+            background: var(--brazil-green);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        
+        .order-btn {
+            display: block;
+            width: 100%;
+            background: var(--brazil-green);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+        
+        /* Trust */
+        .trust {
+            padding: 40px 20px;
+            background: white;
+            text-align: center;
+        }
+        
+        .trust-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .trust-item i { color: var(--brazil-green); font-size: 24px; }
+        
+        /* Reviews */
+        .reviews {
+            padding: 60px 20px;
+            background: var(--bg-light);
+        }
+        
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 30px auto 0;
+        }
+        
+        .review-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stars { color: var(--premium-gold); margin-bottom: 10px; }
+        
+        /* Footer */
+        footer {
+            background: var(--premium-black);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .footer-contact {
+            margin: 20px 0;
+        }
+        
+        .footer-contact a {
+            color: var(--premium-gold);
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .hero h1 span { font-size: 36px; }
+            .sticky-cta { flex-direction: column; padding: 10px; }
+            .sticky-btn { font-size: 14px; padding: 10px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Urgency Bar -->
+    <div class="urgency">
+        ⏰ শুধু আর ৩৮ দিন বাকি! World Cup 2026 শুরু হচ্ছে জুন ১১
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>বিশ্বকাপ ২০২৬ এর <span>প্রস্তুতি নিন</span></h1>
+        <p style="font-size: 20px; margin-bottom: 20px;">প্রিমিয়াম ফ্যান মার্চেন্ডাইজ — আর্জেন্টিনা | ব্রাজিল | ফ্রান্স</p>
+        
+        <div class="countdown">
+            <div style="font-size: 14px; color: var(--premium-gold); margin-bottom: 10px;">বিশ্বকাপ শুরু হতে আর মাত্র</div>
+            <div class="countdown-time" id="countdown">৩৮ দিন ০৫ ঘণ্টা</div>
+        </div>
+        
+        <a href="products.html" class="cta-main">
+            <i class="fas fa-shopping-cart"></i> সব প্রোডাক্ট দেখুন
+        </a>
+        
+        <div style="margin-top: 30px; font-size: 14px; opacity: 0.9;">
+            <i class="fas fa-truck"></i> ৪৮ ঘণ্টা ডেলিভারি &nbsp;|&nbsp; 
+            <i class="fas fa-money-bill-wave"></i> ক্যাশ অন ডেলিভারি &nbsp;|&nbsp;
+            <i class="fas fa-gift"></i> ফ্রি কীচেইন
+        </div>
+    </section>
+
+    <!-- Combos -->
+    <section class="combos">
+        <h2 class="section-title">🎁 কম্বো অফার (সবচেয়ে জনপ্রিয়)</h2>
+        
+        <div class="combo-grid">
+            <div class="combo-card">
+                <div class="combo-badge">বেস্ট সেলার</div>
+                <h3>স্টার্টার প্যাক</h3>
+                <div class="combo-items">👕🚩</div>
+                <p>ব্ল্যাক টি-শার্ট + ফ্ল্যাগ</p>
+                <div class="combo-original">৳৫৪৮</div>
+                <div class="combo-price">৳৪৪৯</div>
+                <div class="combo-save">সেভ ৳৯৯</div>
+                <a href="order.html?product=starter" class="order-btn">অর্ডার করুন</a>
+            </div>
+
+            <div class="combo-card" style="border-color: var(--argentina-gold); transform: scale(1.03);">
+                <div class="combo-badge" style="background: var(--premium-gold); color: black;">হট ডিল 🔥</div>
+                <h3>ফ্যান প্যাক</h3>
+                <div class="combo-items">👕☕🚩</div>
+                <p>টি-শার্ট + মগ + ফ্ল্যাগ + 🎁 ফ্রি কীচেইন</p>
+                <div class="combo-original">৳৮৪৭</div>
+                <div class="combo-price" style="color: var(--urgency-red);">৳৬৯৯</div>
+                <div class="combo-save">সেভ ৳১৪৮</div>
+                <a href="order.html?product=fan" class="order-btn">অর্ডার করুন</a>
+            </div>
+
+            <div class="combo-card">
+                <div class="combo-badge">প্রিমিয়াম</div>
+                <h3>আল্টিমেট ফ্যান</h3>
+                <div class="combo-items">🎽👕🚩☕</div>
+                <p>ফ্যান জার্সি + টি-শার্ট + ফ্ল্যাগ + মগ</p>
+                <div class="combo-original">৳১৬৪৭</div>
+                <div class="combo-price">৳১১৯৯</div>
+                <div class="combo-save">সেভ ৳৪৪৮</div>
+                <a href="order.html?product=ultimate" class="order-btn">অর্ডার করুন</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust -->
+    <section class="trust">
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 24px;">কেন আমাদের থেকে নিবেন?</h2>
+        <div class="trust-grid">
+            <div class="trust-item">
+                <i class="fas fa-check-circle"></i>
+                <span>প্রিমিয়াম কোয়ালিটি গ্যারান্টি</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-shipping-fast"></i>
+                <span>৪৮ ঘণ্টা ডেলিভারি</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>ক্যাশ অন ডেলিভারি</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-undo"></i>
+                <span>৭ দিন রিটার্ন পলিসি</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews">
+        <h2 class="section-title" style="color: var(--text-dark);">কাস্টোমার রিভিউ</h2>
+        <div class="review-grid">
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"৩ দিনে পেলাম, কোয়ালিটি অসাধারণ! জার্সি একদম অরিজিনালের মতো।"</p>
+                <p style="margin-top: 10px; font-weight: 700; color: var(--argentina-blue);">— রাহিম, ঢাকা</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"কম্বো প্যাক নিয়েছি, মগ এর প্রিন্ট ওয়াশ করেও উঠেনি। ভালো সার্ভিস!"</p>
+                <p style="margin-top: 10px; font-weight: 700; color: var(--argentina-blue);">— কামাল, চট্টগ্রাম</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3 style="color: var(--premium-gold); margin-bottom: 15px;">WC 2026 STORE</h3>
+        <p>📍 গুলিস্তান, ঢাকা | 📞 <a href="tel:017XXXXXXXX">০১৭XXXXXXXX</a></p>
+        <p style="margin-top: 10px; font-size: 14px; opacity: 0.7;">© ২০২৬ WC Store. সকল অধিকার সংরক্ষিত।</p>
+    </footer>
+
+    <!-- Sticky CTA -->
+    <div class="sticky-cta">
+        <a href="products.html" class="sticky-btn btn-primary">
+            <i class="fas fa-shopping-cart"></i> সব প্রোডাক্ট
+        </a>
+        <a href="https://wa.me/8801XXXXXXXXX" class="sticky-btn btn-whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+    </div>
+
+    <script>
+        // Countdown Timer
+        const targetDate = new Date('2026-06-11T00:00:00').getTime();
+        
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            
+            document.getElementById('countdown').innerHTML = days + ' দিন ' + hours + ' ঘণ্টা';
+        }, 1000);
+    </script>
+
+</body>
+</html>

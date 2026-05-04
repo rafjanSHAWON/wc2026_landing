@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - WC 2026 Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --argentina-blue: #75AADB;
+            --premium-gold: #FFD700;
+            --brazil-green: #009739;
+            --premium-black: #000000;
+        }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, var(--argentina-blue), #5a8bc7);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .thank-you-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--brazil-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 25px;
+        }
+        
+        .thank-you-card h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 32px;
+            color: var(--premium-black);
+            margin-bottom: 15px;
+        }
+        
+        .thank-you-card p {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .order-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        
+        .order-details h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--premium-black);
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-row:last-child { border-bottom: none; }
+        
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+        
+        .home-btn {
+            display: inline-block;
+            color: var(--argentina-blue);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        .social-share {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+        }
+        
+        .social-share p { font-size: 14px; margin-bottom: 15px; }
+        
+        .share-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .fb { background: #3b5998; }
+        .tw { background: #1da1f2; }
+        .wa { background: #25D366; }
+    </style>
+</head>
+<body>
+
+    <div class="thank-you-card">
+        <div class="success-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        
+        <h1>ধন্যবাদ!</h1>
+        <p>আপনার অর্ডার রিসিভ হয়েছে</p>
+        <p style="font-size: 16px;">আমরা শীঘ্রই WhatsApp এ যোগাযোগ করবো</p>
+        
+        <div class="order-details" id="orderDetails">
+            <h3>📋 অর্ডার সারাংশ</h3>
+            <div class="detail-row">
+                <span>অর্ডার আইডি</span>
+                <strong id="orderId">#WC001</strong>
+            </div>
+            <div class="detail-row">
+                <span>স্ট্যাটাস</span>
+                <strong style="color: var(--brazil-green);">পেন্ডিং</strong>
+            </div>
+            <div class="detail-row">
+                <span>ডেলিভারি</span>
+                <strong>২-৩ দিন</strong>
+            </div>
+        </div>
+        
+        <a href="https://wa.me/8801XXXXXXXXX" class="whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i> WhatsApp এ মেসেজ দিন
+        </a>
+        
+        <br>
+        
+        <a href="index.html" class="home-btn">
+            <i class="fas fa-home"></i> হোমপেজে ফিরে যান
+        </a>
+        
+        <div class="social-share">
+            <p>বন্ধুদের সাথে শেয়ার করুন:</p>
+            <div class="share-btns">
+                <a href="#" class="share-btn fb"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="share-btn tw"><i class="fab fa-twitter"></i></a>
+                <a href="https://wa.me/?text=WC%202026%20Store%20-%20Amazing%20Fan%20Merch!" class="share-btn wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate random order ID
+        const orderId = 'WC' + Math.floor(100 + Math.random() * 900);
+        document.getElementById('orderId').textContent = '#' + orderId;
+        
+        // Get URL params for details
+        const urlParams = new URLSearchParams(window.location.search);
+        const name = urlParams.get('name');
+        if (name) {
+            document.getElementById('orderDetails').innerHTML += `
+                <div class="detail-row">
+                    <span>কাস্টোমার</span>
+                    <strong>${name}</strong>
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>

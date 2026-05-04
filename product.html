@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - WC 2026 Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --argentina-blue: #75AADB;
+            --premium-gold: #FFD700;
+            --urgency-red: #DC143C;
+            --brazil-green: #009739;
+            --premium-black: #000000;
+            --text-dark: #1a1a1a;
+            --bg-light: #f8f9fa;
+        }
+        body { font-family: 'Hind Siliguri', sans-serif; background: var(--bg-light); }
+        
+        /* Header */
+        .header {
+            background: var(--premium-black);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 800; color: var(--premium-gold); text-decoration: none; }
+        .back-btn { color: white; text-decoration: none; font-size: 14px; }
+        
+        /* Products */
+        .products { padding: 40px 20px; max-width: 1000px; margin: 0 auto; }
+        .page-title { font-family: 'Montserrat', sans-serif; font-size: 28px; text-align: center; margin-bottom: 10px; }
+        .page-subtitle { text-align: center; color: #666; margin-bottom: 40px; }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover { transform: translateY(-5px); }
+        
+        .product-img {
+            height: 200px;
+            background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+        }
+        
+        .stock-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--urgency-red);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .product-info { padding: 20px; }
+        .product-name { font-size: 20px; font-weight: 700; margin-bottom: 5px; }
+        .product-detail { color: #666; font-size: 14px; margin-bottom: 10px; }
+        .product-price { font-size: 28px; font-weight: 800; color: var(--premium-black); font-family: 'Montserrat', sans-serif; }
+        .product-price span { font-size: 14px; color: #666; font-weight: 400; }
+        
+        .buy-btn {
+            display: block;
+            width: 100%;
+            background: var(--brazil-green);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+        
+        /* Sticky CTA */
+        .sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--premium-black);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .sticky-bar a {
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+        }
+        .btn-red { background: var(--urgency-red); }
+        .btn-green { background: #25D366; }
+        
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> হোম</a>
+        <a href="index.html" class="logo">⚽ WC 2026</a>
+        <span style="font-size: 14px;">সব প্রোডাক্ট</span>
+    </header>
+
+    <section class="products">
+        <h1 class="page-title">আমাদের সব প্রোডাক্ট</h1>
+        <p class="page-subtitle">কম্বো নিলে আরও সেভ করুন!</p>
+        
+        <div class="product-grid">
+            <!-- T-Shirt -->
+            <div class="product-card">
+                <div class="product-img">
+                    👕
+                    <span class="stock-tag">শুধু ১২ পিস</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">আর্জেন্টাইনা ব্ল্যাক টি</h3>
+                    <p class="product-detail">১৭০ GSM কটন, ভিনাইল প্রিন্ট, M/L/XL</p>
+                    <div class="product-price">৳৩৪৯</div>
+                    <a href="order.html?product=argentina-tee" class="buy-btn">অর্ডার করুন</a>
+                </div>
+            </div>
+
+            <!-- Brazil Tee -->
+            <div class="product-card">
+                <div class="product-img">👕</div>
+                <div class="product-info">
+                    <h3 class="product-name">ব্রাজিল ব্ল্যাক টি</h3>
+                    <p class="product-detail">১৭০ GSM কটন, CBF লোগো, M/L</p>
+                    <div class="product-price">৳৩৪৯</div>
+                    <a href="order.html?product=brazil-tee" class="buy-btn">অর্ডার করুন</a>
+                </div>
+            </div>
+
+            <!-- Mug -->
+            <div class="product-card">
+                <div class="product-img">☕</div>
+                <div class="product-info">
+                    <h3 class="product-name">সিরামিক মগ</h3>
+                    <p class="product-detail">৩৫০ml, মাইক্রোওয়েভ সেফ, টিম লোগো</p>
+                    <div class="product-price">৳২৯৯</div>
+                    <a href="order.html?product=mug" class="buy-btn">অর্ডার করুন</a>
+                </div>
+            </div>
+
+            <!-- Flag -->
+            <div class="product-card">
+                <div class="product-img">🚩</div>
+                <div class="product-info">
+                    <h3 class="product-name">টিম ফ্ল্যাগ ৩×২ ফুট</h3>
+                    <p class="product-detail">পলিয়েস্টার, গ্রোমেটসহ, আর্জেন্টিনা/ব্রাজিল</p>
+                    <div class="product-price">৳১৯৯</div>
+                    <a href="order.html?product=flag" class="buy-btn">অর্ডার করুন</a>
+                </div>
+            </div>
+
+            <!-- Fan Jersey -->
+            <div class="product-card">
+                <div class="product-img">🎽</div>
+                <div class="product-info">
+                    <h3 class="product-name">ফ্যান জার্সি</h3>
+                    <p class="product-detail">প্রিমিয়াম কোয়ালিটি, M/L/XL, সব টিম</p>
+                    <div class="product-price">৳৬০০ <span style="text-decoration: line-through; color: #999;">৳৮০০</span></div>
+                    <a href="order.html?product=fan-jersey" class="buy-btn">অর্ডার করুন</a>
+                </div>
+            </div>
+
+            <!-- Keychain (Free) -->
+            <div class="product-card">
+                <div class="product-img">🎁</div>
+                <div class="product-info">
+                    <h3 class="product-name">ফ্রি কীচেইন</h3>
+                    <p class="product-detail">মেটাল, টিম লোগো, ৳৪০০+ অর্ডারে ফ্রি</p>
+                    <div class="product-price" style="color: var(--brazil-green);">ফ্রি</div>
+                    <a href="order.html" class="buy-btn" style="background: #666;">কম্বোতে পাবেন</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sticky Bar -->
+    <div class="sticky-bar">
+        <a href="index.html" class="btn-red"><i class="fas fa-gift"></i> কম্বো দেখুন</a>
+        <a href="https://wa.me/8801XXXXXXXXX" class="btn-green" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+
+</body>
+</html>
